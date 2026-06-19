@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Break-even">
+<meta name="theme-color" content="#14171C">
+<title>Fuel vs Electric — Break-even</title>
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACdElEQVR42u3cwU3DQBBAUWJRQqRcUkCiICQqoA164UwvtEEFSAgE5XDI1bZy8Mzas+9fkRyRvIw3zjq7/eF4J401eAoEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOASHOu7eU/D3+zP1p9P50vMzs9sfjljM1y2RTnHcyKJzIm1wPH28hx7/8/llQRY3Evl+fQz9px7evirjiDYRLaO5j2QlAxkLnpJyXrYcgkmfVnJYLL7ImD9a2yXI1Ue0xaGSjKmxsayM+WNmrgyiR8hQfmbULtRHnSukmWNjPcNjq5PD2Nj68Bhqy4gbGznHb+vDF2+qjmN0wZHzth59lBrLjhAcVhs1zixOK4JDcAgOwSE41BGOmU0VCiriykqRyTF6ZSVny8Xoo6Ttx3FaUS0cKzmzRA+PlWxJD7paHzg5rDw2LaPUaWXqC524N/fUkWssOMJxGB7bHRsZkyPTR+bwWMPYiN4YkHFrwtVH2+/xT+fLgts7mq9Dc/aL5K05ckbIDMGlXtF+7nhzr+xmZBS/V3Y9ucsejmWI+H2OO0SwgEPr+7QiOASH4BAcEhyCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+AQHBIcgkNwCA416x/KKZ1IOiQkRgAAAABJRU5ErkJggg==">
+<link rel="icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACdElEQVR42u3cwU3DQBBAUWJRQqRcUkCiICQqoA164UwvtEEFSAgE5XDI1bZy8Mzas+9fkRyRvIw3zjq7/eF4J401eAoEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOASHOu7eU/D3+zP1p9P50vMzs9sfjljM1y2RTnHcyKJzIm1wPH28hx7/8/llQRY3Evl+fQz9px7evirjiDYRLaO5j2QlAxkLnpJyXrYcgkmfVnJYLL7ImD9a2yXI1Ue0xaGSjKmxsayM+WNmrgyiR8hQfmbULtRHnSukmWNjPcNjq5PD2Nj68Bhqy4gbGznHb+vDF2+qjmN0wZHzth59lBrLjhAcVhs1zixOK4JDcAgOwSE41BGOmU0VCiriykqRyTF6ZSVny8Xoo6Ttx3FaUS0cKzmzRA+PlWxJD7paHzg5rDw2LaPUaWXqC524N/fUkWssOMJxGB7bHRsZkyPTR+bwWMPYiN4YkHFrwtVH2+/xT+fLgts7mq9Dc/aL5K05ckbIDMGlXtF+7nhzr+xmZBS/V3Y9ucsejmWI+H2OO0SwgEPr+7QiOASH4BAcEhyCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+AQHBIcgkNwCA416x/KKZ1IOiQkRgAAAABJRU5ErkJggg==">
+<style>
+  :root{
+    --bg:#14171C; --panel:#1B1F26; --panel-2:#20252D; --line:#2A2F38;
+    --text:#ECEEF1; --muted:#838B96;
+    --gas:#E8924A; --gas-soft:#3A2C1F;
+    --ev:#45D8C4; --ev-soft:#1B3531;
+    --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:"SF Mono","JetBrains Mono",ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--text); font-family:var(--font-ui);}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+  .app{max-width:480px; margin:0 auto; padding:28px 20px 48px;}
+
+  header{margin-bottom:22px;}
+  .eyebrow{margin:0 0 4px; font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);}
+  h1{margin:0; font-size:22px; font-weight:600; letter-spacing:-.01em;}
+
+  .hero{text-align:center; padding:18px 0 22px;}
+  .hero-label{margin:0 0 6px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+  .hero-value{margin:0; font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:clamp(40px,13vw,56px); font-weight:700; line-height:1;}
+  .hero-sub{margin:8px 0 0; font-size:13px; color:var(--muted);}
+
+  .gauge-wrap{margin:0 0 22px;}
+  .gauge-track{position:relative; height:10px; border-radius:6px; overflow:visible;}
+  .gauge-tick{position:absolute; top:-4px; width:2px; height:18px; background:var(--text); opacity:.55; border-radius:1px; transform:translateX(-1px);}
+  .gauge-marker{position:absolute; top:-7px; width:24px; height:24px; margin-left:-12px; border-radius:50%; background:var(--text); border:3px solid var(--bg); box-shadow:0 0 0 1px var(--line); transition:left .15s ease;}
+  .gauge-labels{display:flex; justify-content:space-between; margin-top:14px; font-size:11px; letter-spacing:.04em; text-transform:uppercase;}
+  .label-ev{color:var(--ev);}
+  .label-gas{color:var(--gas);}
+
+  .verdict{padding:16px 18px; border-radius:14px; background:var(--panel); border-left:3px solid var(--line); margin-bottom:20px; transition:border-color .15s ease;}
+  .verdict.win-ev{border-left-color:var(--ev);}
+  .verdict.win-gas{border-left-color:var(--gas);}
+  .verdict-title{margin:0 0 3px; font-size:16px; font-weight:600;}
+  .verdict.win-ev .verdict-title{color:var(--ev);}
+  .verdict.win-gas .verdict-title{color:var(--gas);}
+  .verdict-sub{margin:0; font-size:13px; color:var(--muted);}
+
+  .panel{background:var(--panel); border-radius:14px; padding:16px 18px; margin-bottom:14px;}
+  .panel-title{margin:0 0 12px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+
+  .field{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line);}
+  .field:last-child{border-bottom:none;}
+  .field label{font-size:14px; color:var(--text);}
+  .field-input{display:flex; align-items:baseline; gap:6px; flex-shrink:0;}
+  .field-input input{width:84px; background:transparent; border:none; border-bottom:1px solid var(--line); color:var(--text); font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:17px; text-align:right; padding:4px 2px; -moz-appearance:textfield;}
+  .field-input input::-webkit-outer-spin-button,
+  .field-input input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+  .field-input input:focus{outline:none; border-bottom-color:var(--ev);}
+  .unit{font-size:11px; color:var(--muted); white-space:nowrap;}
+
+  .stat-row{display:flex; gap:12px;}
+  .stat{flex:1; display:flex; flex-direction:column; gap:4px; padding:12px; border-radius:10px; background:var(--panel-2);}
+  .stat-label{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .stat-value{font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:19px; font-weight:600;}
+  .stat.gas .stat-value{color:var(--gas);}
+  .stat.ev .stat-value{color:var(--ev);}
+
+  .savings{margin:12px 2px 0; font-size:13px; font-weight:600;}
+  .savings.win-ev{color:var(--ev);}
+  .savings.win-gas{color:var(--gas);}
+
+  footer{margin-top:8px; text-align:center;}
+  footer p{margin:0; font-size:11px; line-height:1.5; color:var(--muted);}
+
+  @media (prefers-reduced-motion:reduce){
+    .gauge-marker{transition:none;}
+  }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <header>
+    <p class="eyebrow">Lynk &amp; Co 01 PHEV</p>
+    <h1>Fuel vs electric</h1>
+  </header>
+
+  <section class="hero">
+    <p class="hero-label">Break-even electricity price</p>
+    <p class="hero-value" id="breakevenValue">€0.648</p>
+    <p class="hero-sub">Below this rate, electric wins</p>
+  </section>
+
+  <section class="gauge-wrap">
+    <div class="gauge-track" id="gaugeTrack">
+      <div class="gauge-tick" id="gaugeTick"></div>
+      <div class="gauge-marker" id="gaugeMarker"></div>
+    </div>
+    <div class="gauge-labels">
+      <span class="label-ev">Electric cheaper</span>
+      <span class="label-gas">Gasoline cheaper</span>
+    </div>
+  </section>
+
+  <section class="verdict" id="verdict">
+    <p class="verdict-title" id="verdictTitle">—</p>
+    <p class="verdict-sub" id="verdictSub">—</p>
+  </section>
+
+  <section class="panel">
+    <p class="panel-title">Your numbers</p>
+    <div class="field">
+      <label for="gasConsumption">Gasoline consumption</label>
+      <div class="field-input"><input type="number" id="gasConsumption" inputmode="decimal" step="0.1" value="8"><span class="unit">L/100km</span></div>
+    </div>
+    <div class="field">
+      <label for="evConsumption">Electric consumption</label>
+      <div class="field-input"><input type="number" id="evConsumption" inputmode="decimal" step="0.1" value="21"><span class="unit">kWh/100km</span></div>
+    </div>
+    <div class="field">
+      <label for="gasPrice">Gasoline price</label>
+      <div class="field-input"><input type="number" id="gasPrice" inputmode="decimal" step="0.01" value="1.70"><span class="unit">€/L</span></div>
+    </div>
+    <div class="field">
+      <label for="evPrice">Electricity price</label>
+      <div class="field-input"><input type="number" id="evPrice" inputmode="decimal" step="0.01" value="0.35"><span class="unit">€/kWh</span></div>
+    </div>
+    <div class="field">
+      <label for="annualKm">Annual distance</label>
+      <div class="field-input"><input type="number" id="annualKm" inputmode="decimal" step="500" value="15000"><span class="unit">km/yr</span></div>
+    </div>
+  </section>
+
+  <section class="panel stats">
+    <p class="panel-title">Cost per 100 km</p>
+    <div class="stat-row">
+      <div class="stat gas"><span class="stat-label">Gasoline</span><span class="stat-value" id="gasCost100">—</span></div>
+      <div class="stat ev"><span class="stat-label">Electric</span><span class="stat-value" id="evCost100">—</span></div>
+    </div>
+  </section>
+
+  <section class="panel stats" id="annualPanel">
+    <p class="panel-title" id="annualTitle">Cost per year</p>
+    <div class="stat-row">
+      <div class="stat gas"><span class="stat-label">Gasoline</span><span class="stat-value" id="gasCostYear">—</span></div>
+      <div class="stat ev"><span class="stat-label">Electric</span><span class="stat-value" id="evCostYear">—</span></div>
+    </div>
+    <p class="savings" id="savingsLine"></p>
+  </section>
+
+  <footer>
+    <p>Break-even = (gasoline price × gasoline consumption) ÷ electric consumption. Updates live as you type.</p>
+  </footer>
+
+</main>
+
+<script>
+  const els = {
+    gasConsumption: document.getElementById('gasConsumption'),
+    evConsumption: document.getElementById('evConsumption'),
+    gasPrice: document.getElementById('gasPrice'),
+    evPrice: document.getElementById('evPrice'),
+    annualKm: document.getElementById('annualKm'),
+    breakevenValue: document.getElementById('breakevenValue'),
+    gaugeTick: document.getElementById('gaugeTick'),
+    gaugeMarker: document.getElementById('gaugeMarker'),
+    gaugeTrack: document.getElementById('gaugeTrack'),
+    verdict: document.getElementById('verdict'),
+    verdictTitle: document.getElementById('verdictTitle'),
+    verdictSub: document.getElementById('verdictSub'),
+    gasCost100: document.getElementById('gasCost100'),
+    evCost100: document.getElementById('evCost100'),
+    annualPanel: document.getElementById('annualPanel'),
+    annualTitle: document.getElementById('annualTitle'),
+    gasCostYear: document.getElementById('gasCostYear'),
+    evCostYear: document.getElementById('evCostYear'),
+    savingsLine: document.getElementById('savingsLine'),
+  };
+
+  function num(el){ const v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+
+  function fmt(v, decimals){
+    return '€' + Math.abs(v).toLocaleString('de-DE', {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+  }
+  function fmtInt(v){
+    return Math.round(Math.abs(v)).toLocaleString('de-DE');
+  }
+
+  function recalc(){
+    const gasL = num(els.gasConsumption);
+    const evKwh = num(els.evConsumption);
+    const gasPrice = num(els.gasPrice);
+    const evPrice = num(els.evPrice);
+    const annualKm = num(els.annualKm);
+
+    const gasCost100 = gasL * gasPrice;
+    const evCost100 = evKwh * evPrice;
+    const breakeven = evKwh > 0 ? gasCost100 / evKwh : 0;
+
+    els.breakevenValue.textContent = evKwh > 0 ? fmt(breakeven, 3) : '—';
+    els.gasCost100.textContent = fmt(gasCost100, 2);
+    els.evCost100.textContent = fmt(evCost100, 2);
+
+    // Gauge
+    const maxScale = Math.max(breakeven, evPrice, 0.05) * 1.4;
+    const breakevenPct = maxScale > 0 ? Math.min(100, (breakeven / maxScale) * 100) : 50;
+    const evPct = maxScale > 0 ? Math.min(100, (evPrice / maxScale) * 100) : 0;
+    els.gaugeTrack.style.background =
+      `linear-gradient(to right, var(--ev) 0%, var(--ev) ${breakevenPct}%, var(--gas) ${breakevenPct}%, var(--gas) 100%)`;
+    els.gaugeTick.style.left = breakevenPct + '%';
+    els.gaugeMarker.style.left = evPct + '%';
+
+    // Verdict
+    const diff100 = gasCost100 - evCost100; // positive => EV cheaper
+    els.verdict.classList.remove('win-ev', 'win-gas');
+    if (evKwh === 0) {
+      els.verdictTitle.textContent = 'Enter electric consumption';
+      els.verdictSub.textContent = '';
+    } else if (Math.abs(diff100) < 0.01) {
+      els.verdictTitle.textContent = 'Break-even';
+      els.verdictSub.textContent = 'Same cost either way at this rate';
+    } else if (diff100 > 0) {
+      els.verdict.classList.add('win-ev');
+      els.verdictTitle.textContent = 'Electric is cheaper';
+      els.verdictSub.textContent = `Saves ${fmt(diff100, 2)} per 100 km at €${evPrice.toFixed(3)}/kWh`;
+    } else {
+      els.verdict.classList.add('win-gas');
+      els.verdictTitle.textContent = 'Gasoline is cheaper';
+      els.verdictSub.textContent = `Costs ${fmt(diff100, 2)} more per 100 km than electric`;
+    }
+
+    // Annual
+    if (annualKm > 0) {
+      els.annualPanel.style.display = '';
+      const gasYear = gasCost100 * (annualKm / 100);
+      const evYear = evCost100 * (annualKm / 100);
+      els.annualTitle.textContent = `Cost per year — ${fmtInt(annualKm)} km`;
+      els.gasCostYear.textContent = fmt(gasYear, 0);
+      els.evCostYear.textContent = fmt(evYear, 0);
+      const diffYear = gasYear - evYear;
+      els.savingsLine.classList.remove('win-ev', 'win-gas');
+      if (Math.abs(diffYear) < 1) {
+        els.savingsLine.textContent = '';
+      } else if (diffYear > 0) {
+        els.savingsLine.classList.add('win-ev');
+        els.savingsLine.textContent = `You save ${fmt(diffYear, 0)}/year driving electric`;
+      } else {
+        els.savingsLine.classList.add('win-gas');
+        els.savingsLine.textContent = `Electric costs ${fmt(diffYear, 0)}/year more`;
+      }
+    } else {
+      els.annualPanel.style.display = 'none';
+    }
+  }
+
+  Object.values(els).forEach(el => {
+    if (el && el.tagName === 'INPUT') el.addEventListener('input', recalc);
+  });
+
+  recalc();
+</script>
+</body>
+</html>
